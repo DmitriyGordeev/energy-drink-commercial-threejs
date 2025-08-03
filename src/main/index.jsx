@@ -1,18 +1,17 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import { Provider } from 'react-redux';
+import {Provider} from 'react-redux';
+import {createRoot} from 'react-dom/client';
 
 import Store from './store';
-
 import App from "./App";
 import './index.css'
 
-
-const root = document.getElementById('app');
-ReactDOM.render(
+const root_element = document.getElementById('app');
+const root = createRoot(root_element);
+root.render(
     <Provider store={Store}>
         <div>
-            <App />
+            <App/>
         </div>
     </Provider>,
-    root);
+);
